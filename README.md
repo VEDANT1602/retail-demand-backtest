@@ -1,15 +1,15 @@
 # Retail Demand Backtest
 
-Can a gradient-boosted model forecast daily SKU demand more accurately than last week's observation? The benchmark holds out days 150–179, fits features only from data available at forecast time, and selects tree size on a separate validation window. Scheduled promotions are known in advance. [Experiment code](experiment.py)
+For the 4,800 daily forecasts in the last 30 days, gradient boosting had **22.39% weighted absolute percentage error**, against **39.99%** for last week's sales. Each prediction had access to actual demand from previous days and the current promotion schedule. This measures one-day-ahead forecasting across the test period. [Forecast code](experiment.py)
 
 | Synthetic test population | Boosted WAPE | Seven-day seasonal WAPE |
 | --- | ---: | ---: |
 | 4,800 store/SKU/day observations | 0.2239 | 0.3999 |
-| Cold SKUs | 0.2278 | 0.4215 |
+| 960 observations from SKUs first introduced on day 135 | 0.2278 | 0.4215 |
 
 The [WAPE regression](tests/test_experiment.py#L34) recomputes the forecast error from the committed [prediction rows](results/predictions.csv). The [metrics](results/metrics.json) also show how results change under different underforecast penalties. Those penalties are in arbitrary units. Real replenishment decisions would require on-hand inventory, availability and stockout observations.
 
-The [data card](docs/data-card.md) describes the generated demand and new-SKU regime. Numeric store and SKU codes are a modeling convenience. Only load the [model pickle](results/model.pkl) from a trusted source. Main experiment runs use a single native learner thread. Small floating-point differences are possible across platforms.
+The final four SKUs first sold on day 135. By day 150 they each had 15 days of history per store, including the observation used by the seven-day baseline. This slice measures transfer to SKU IDs missing from model fitting. [Data card](docs/data-card.md) · [Saved model](results/model.pkl)
 
 ## Backtest locally
 

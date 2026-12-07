@@ -1,13 +1,7 @@
-# Data card
+# The daily demand panel
 
-## Original source and population
+Eight simulated stores carry twenty SKUs. Sixteen SKUs sell from day zero. The remaining four first sell on day 135. The first fourteen days of the panel supply sales history. Model fitting uses days 14–119, validation uses days 120–149, and testing uses days 150–179. [Generator](../experiment.py) · [Panel rows](../results/data.csv)
 
-Eight fictional stores and twenty SKUs, with the final four introduced after the training period. Days 14–119 train, 120–149 validate, 150–179 test. Targets are uncensored simulated demand. The model uses historical units, weekday, store/SKU codes and a prepublished promotion flag; no future target enters a feature. The same actual prior sales are available to both methods at each rolling prediction instant. The evaluation is one-step-ahead with realized history, not a thirty-day recursive forecast.
+At each one-day forecast, both methods can observe actual demand through the previous day. Promotions are scheduled in advance. Demand is uncensored, so the comparison cannot estimate lost sales from stockouts. Four SKUs never appear during fitting, but they already have two full weeks of sales history when the test opens.
 
-The generator is `generate()` in `experiment.py`, or the authored dialog fixture inside `run()` for reservations. The reference input is in `results/data.csv` or `results/data.json`. No employer, client or personal records are present. All names/IDs are fictional. Original fixtures are MIT licensed with this repository.
-
-## What the data can establish
-
-The synthetic demand equation is simple. Numeric SKU/store codes are a modeling convenience, not evidence of meaningful category order. The experiment contains no real stockouts, inventory allocation, replenishment deployment or retailer ROI. MASE uses training-only seven-day absolute error, including zero-history rows. The cost table is arbitrary-weight sensitivity analysis.
-
-The repository reports actual executed CPU comparisons with their own denominators. Synthetic labels encode a known task; they are not evidence of real-world validity. Data, raw outputs, trained artifacts where present and core source bytes are committed by the SHA-256 manifest. Updating code requires regenerating the experiment before refreshing those commitments.
+The MASE scale is the training-period mean absolute difference between today's volume and the volume seven days earlier. The cost sensitivity assigns hypothetical penalties to over- and underforecasting. There are no observed inventory costs in the fixture. Numeric store and SKU identifiers are modeling choices. [Prediction rows](../results/predictions.csv) · [Metrics](../results/metrics.json)

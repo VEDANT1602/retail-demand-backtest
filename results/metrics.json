@@ -46,6 +46,6 @@
       "naive": 29.065
     }
   },
-  "mase_scale": "training-only mean absolute seven-day seasonal difference; zero-history rows included",
+  "mase_scale": "training-period mean absolute seven-day seasonal difference; every fitting row has seven prior observations",
   "limits": "Original stationary synthetic demand with one declared late shift. Promotions are known schedule inputs. No stockouts, fulfillment or financial ROI inferred."
 }

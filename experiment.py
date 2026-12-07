@@ -88,19 +88,17 @@ def run(output):
                      "boosted_mase":float(np.abs(truth-pred).mean()/scale),"seasonal_naive_mase":float(np.abs(truth-baseline).mean()/scale),
                      "cold_rows":int(cold.sum()),"cold_boosted_wape":wape(truth[cold],pred[cold]),"cold_naive_wape":wape(truth[cold],baseline[cold])},
              "illustrative_cost":{str(u):{"boosted":loss(truth,pred,u),"naive":loss(truth,baseline,u)} for u in [1,3,8]},
-             "mase_scale":"training-only mean absolute seven-day seasonal difference; zero-history rows included",
+             "mase_scale":"training-period mean absolute seven-day seasonal difference; every fitting row has seven prior observations",
              "limits":"Original stationary synthetic demand with one declared late shift. Promotions are known schedule inputs. No stockouts, fulfillment or financial ROI inferred."}
     csv_write(output/"data.csv",rows); csv_write(output/"predictions.csv",predictions)
     model_write(output/"model.pkl",model);dump(output/"metrics.json",metrics)
-    text=f"""# Forecast decision report
+    text=f"""# One-day forecasts for existing and recently introduced SKUs
 
-The decision is which forecast should feed a replenishment discussion, not whether a notebook can fit sales.
+For the {int(test.sum())} held-out rows, boosting had weighted absolute percentage error {metrics['test']['boosted_wape']:.4f}. Reusing sales from seven days earlier gave {metrics['test']['seasonal_naive_wape']:.4f}. At each forecast instant both models can observe the intervening sales history. The booster also uses known promotions.
 
-I generated {len(rows)} fictional store/SKU/day observations and kept days 150–179 untouched for evaluation. A seven-day seasonal forecast is a useful control; it can miss planned promotions and new SKU behavior. The fitted gradient booster uses past-only lags and the promotion schedule available before the day begins. Validation selects tree size; test outcomes never tune it.
+The final four SKUs appear on day 135, after the fitting window. Their first test day is day 150. Over their {int(cold.sum())} held-out store/SKU/day rows, boosted WAPE was {metrics['test']['cold_boosted_wape']:.4f} and seasonal WAPE was {metrics['test']['cold_naive_wape']:.4f}. These are formerly unseen SKU codes with observed history at prediction time.
 
-Test WAPE is {metrics['test']['boosted_wape']:.4f} for boosting and {metrics['test']['seasonal_naive_wape']:.4f} for seasonal naive across {int(test.sum())} rows. New-SKU WAPE is {metrics['test']['cold_boosted_wape']:.4f} versus {metrics['test']['cold_naive_wape']:.4f}. These error rates belong to the generator, not a retailer.
-
-The cost table in metrics.json varies the penalty for an underforecast. It is a sensitivity analysis in arbitrary units, not stockout savings. The next decision is a representative backtest with real availability and inventory constraints; this experiment alone cannot select a replenishment policy.
+The simulated rates change for some SKUs halfway through the test. The inventory cost table varies hypothetical underforecast penalties on this same set of predictions.
 """
     (output/"report.md").write_bytes(text.encode());freeze(output)
     print(json.dumps(metrics["test"],indent=2))
