@@ -2,7 +2,6 @@
 import csv
 import hashlib
 import json
-import pickle
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -20,14 +19,10 @@ def csv_write(path, rows):
         writer.writeheader()
         writer.writerows(rows)
 
-def model_write(path, model):
-    with Path(path).open("wb") as file:
-        pickle.dump(model, file, protocol=4)
-
 def freeze(output):
     output = Path(output)
     sources = [ROOT / p for p in ["experiment.py", "experiment_io.py", "run.py"]]
-    artifacts = sorted(p for p in output.iterdir() if p.is_file() and p.name != "manifest.json")
+    artifacts = [output / name for name in ("data.csv", "metrics.json", "predictions.csv", "report.md")]
     hashes = {str(p.relative_to(ROOT)).replace("\\", "/"): hashlib.sha256(p.read_bytes()).hexdigest() for p in sources + artifacts}
     dump(output / "manifest.json", {"sha256": hashes})
 

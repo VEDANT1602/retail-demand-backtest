@@ -1,6 +1,6 @@
 # Retail Demand Backtest
 
-For the 4,800 daily forecasts in the last 30 days, gradient boosting had **22.39% weighted absolute percentage error**, against **39.99%** for last week's sales. Each prediction had access to actual demand from previous days and the current promotion schedule. This measures one-day-ahead forecasting across the test period. [Forecast code](experiment.py)
+Over 30 simulated days, gradient boosting made 4,800 next-day demand forecasts with **22.39% weighted absolute percentage error**. Using sales from the same weekday one week earlier gave **39.99%**. At forecast time both methods knew sales through yesterday, and the booster also knew the promotion schedule. [Forecast code](experiment.py)
 
 | Synthetic test population | Boosted WAPE | Seven-day seasonal WAPE |
 | --- | ---: | ---: |
@@ -9,7 +9,7 @@ For the 4,800 daily forecasts in the last 30 days, gradient boosting had **22.39
 
 The [WAPE regression](tests/test_experiment.py#L34) recomputes the forecast error from the committed [prediction rows](results/predictions.csv). The [metrics](results/metrics.json) also show how results change under different underforecast penalties. Those penalties are in arbitrary units. Real replenishment decisions would require on-hand inventory, availability and stockout observations.
 
-The final four SKUs first sold on day 135. By day 150 they each had 15 days of history per store, including the observation used by the seven-day baseline. This slice measures transfer to SKU IDs missing from model fitting. [Data card](docs/data-card.md) · [Saved model](results/model.pkl)
+The final four SKUs first sold on day 135. By day 150 they each had 15 days of history per store, including the observation used by the seven-day baseline. This slice measures transfer to SKU IDs missing from model fitting. The run below refits the booster from the seeded sales panel. [Data card](docs/data-card.md) · [Forecasts and actuals](results/predictions.csv)
 
 ## Backtest locally
 

@@ -1,11 +1,10 @@
 {
   "sha256": {
-    "experiment.py": "2091241afdda6874b1b262ec2ee91f1f46513998c36a80b8a943ee5ed7670993",
-    "experiment_io.py": "ced44ed648f6f96d21a1c3a441e4461d560b74956de07bb0bf555671da11d0f9",
+    "experiment.py": "3d961994469d8fc3238522ed42957e7bd75b8143c4646d6bdcf454884703be58",
+    "experiment_io.py": "a9faa9588dbf88e88cd97b17421d0b6f171c50a81b3725cfb5035b75d51d5258",
     "run.py": "405aa3a68efb35bf848fda2057214e9c500d8f1ef83ea7c5f359b85c682c9457",
     "results/data.csv": "82bc6eefb5ffa56de24ec2857950b08856afa67e7ad334e2fb5db435817c3205",
     "results/metrics.json": "5916479efea8db589ed38afe39632784c7f59531568e2a610c00d7e42c843c14",
-    "results/model.pkl": "03c73c13c299df466f952c5715482d08a2773983274c7b1e1a02c383e146f571",
     "results/predictions.csv": "15d683e49864a2269b73b8ed8772b03a66cff6c802e5f7dc14af0f8c18cacc73",
     "results/report.md": "ba5eb29986158aa2d5a18f1a0a5ed1ade26d382ab816a3e17790cd5114da7c51"
   }

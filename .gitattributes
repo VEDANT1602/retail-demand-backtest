@@ -4,4 +4,3 @@
 *.yml text eol=lf
 *.txt text eol=lf
 *.csv -text
-*.pkl binary

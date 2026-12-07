@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 from sklearn.ensemble import HistGradientBoostingRegressor
-from experiment_io import csv_write, dump, model_write, freeze
+from experiment_io import csv_write, dump, freeze
 
 FEATURES = ["store", "sku", "weekday_sin", "weekday_cos", "planned_promotion", "lag_1", "lag_7", "mean_prior_7", "history_count"]
 
@@ -91,7 +91,7 @@ def run(output):
              "mase_scale":"training-period mean absolute seven-day seasonal difference; every fitting row has seven prior observations",
              "limits":"Original stationary synthetic demand with one declared late shift. Promotions are known schedule inputs. No stockouts, fulfillment or financial ROI inferred."}
     csv_write(output/"data.csv",rows); csv_write(output/"predictions.csv",predictions)
-    model_write(output/"model.pkl",model);dump(output/"metrics.json",metrics)
+    dump(output / "metrics.json", metrics)
     text=f"""# One-day forecasts for existing and recently introduced SKUs
 
 For the {int(test.sum())} held-out rows, boosting had weighted absolute percentage error {metrics['test']['boosted_wape']:.4f}. Reusing sales from seven days earlier gave {metrics['test']['seasonal_naive_wape']:.4f}. At each forecast instant both models can observe the intervening sales history. The booster also uses known promotions.
